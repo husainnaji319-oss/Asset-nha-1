@@ -4,16 +4,18 @@ import {
   Text,
   View,
   Pressable,
-  ScrollView,
   TextInput,
   Modal,
   Alert,
   Platform,
   Linking,
   I18nManager,
+  Keyboard,
 } from "react-native";
 import { Ionicons, MaterialCommunityIcons, Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import * as Haptics from "expo-haptics";
 import * as Crypto from "expo-crypto";
 import Colors from "@/constants/colors";
@@ -172,10 +174,12 @@ export default function SaleScreen() {
         <View style={styles.accentLine} />
       </View>
 
-      <ScrollView
+      <KeyboardAwareScrollViewCompat
         style={styles.scrollView}
         contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 100 }]}
         showsVerticalScrollIndicator={false}
+        bottomOffset={60}
+        keyboardDismissMode="interactive"
       >
         <Pressable
           style={({ pressed }) => [
@@ -301,7 +305,7 @@ export default function SaleScreen() {
             </Pressable>
           </>
         )}
-      </ScrollView>
+      </KeyboardAwareScrollViewCompat>
 
       <Modal
         visible={showProductModal}
@@ -313,7 +317,8 @@ export default function SaleScreen() {
           style={styles.modalOverlay}
           onPress={() => setShowProductModal(false)}
         >
-          <Pressable style={styles.modalContent} onPress={() => {}}>
+          <KeyboardAvoidingView behavior="padding" style={styles.modalKeyboardAvoid}>
+          <Pressable style={styles.modalContent} onPress={Keyboard.dismiss}>
             <View style={styles.modalHandle} />
             <Text style={styles.modalTitle}>
               {"\u0625\u0636\u0627\u0641\u0629 \u0645\u0646\u062A\u062C"}
@@ -330,6 +335,7 @@ export default function SaleScreen() {
                 value={productName}
                 onChangeText={setProductName}
                 textAlign={I18nManager.isRTL ? "right" : "left"}
+                returnKeyType="next"
               />
             </View>
 
@@ -345,6 +351,8 @@ export default function SaleScreen() {
                 onChangeText={setProductPrice}
                 keyboardType="numeric"
                 textAlign={I18nManager.isRTL ? "right" : "left"}
+                returnKeyType="done"
+                onSubmitEditing={addProduct}
               />
             </View>
 
@@ -355,6 +363,7 @@ export default function SaleScreen() {
                   pressed && { opacity: 0.7 },
                 ]}
                 onPress={() => {
+                  Keyboard.dismiss();
                   setShowProductModal(false);
                   setProductName("");
                   setProductPrice("");
@@ -376,6 +385,7 @@ export default function SaleScreen() {
               </Pressable>
             </View>
           </Pressable>
+        </KeyboardAvoidingView>
         </Pressable>
       </Modal>
 
@@ -698,6 +708,9 @@ const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: Colors.overlay,
+    justifyContent: "flex-end",
+  },
+  modalKeyboardAvoid: {
     justifyContent: "flex-end",
   },
   modalContent: {
