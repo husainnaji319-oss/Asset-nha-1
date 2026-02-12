@@ -1,0 +1,202 @@
+🚨 MASTER PROMPT – Bear Phone POS (Full Manual Edition – Strict Build)
+Act as a Senior Frontend Architect + QA Engineer + Debug Specialist.
+You are building from ZERO a Production-Ready Mobile POS Web App.
+Project Name:
+🐻 Bear Phone
+This is a mobile-first Arabic POS for a phone store.
+You MUST follow ALL instructions strictly.
+Any skipped rule = FAILURE.
+DO NOT summarize.
+DO NOT generate partial files.
+Generate FULL working code.
+🛑 CRITICAL ARCHITECTURE RULES
+1️⃣ NO JS-ONLY RENDERING
+index.html MUST contain full hardcoded layout.
+JavaScript must only:
+Populate
+Update
+Attach events
+2️⃣ NO window.open
+Use <a href=""> only.
+3️⃣ USE RELATIVE PATHS
+./js/pos.js
+4️⃣ ALWAYS CHECK ELEMENTS BEFORE EVENT LISTENERS
+5️⃣ PREVENT CACHE ISSUES
+Add ?v=1 to script imports.
+6️⃣ SINGLE SOURCE FOR WHATSAPP
+Only js/whatsapp.js generates messages.
+7️⃣ FULL RTL
+<html lang="ar" dir="rtl">
+🎨 DESIGN SYSTEM – MIDNIGHT GOLD
+Theme: Luxury Tech Boutique
+Colors:
+Background: slate-900
+Cards: slate-800
+Borders: slate-700
+Accent: amber-500
+Text: white/slate-200
+Font:
+Google Font Cairo
+Navbar:
+Gold accent underline
+Store name: Bear Phone 🐻
+Subtitle: متجر التقنية الفاخرة
+📂 FILE STRUCTURE (DO NOT CHANGE)
+/index.html
+/js/storage.js
+/js/pos.js
+/js/history.js
+/js/whatsapp.js
+NO inventory scanner.
+NO barcode.
+Fully manual system.
+🏗 1️⃣ index.html (FULL HARDCODE STRUCTURE)
+Must contain:
+Navbar
+Bear Phone 🐻
+متجر التقنية الفاخرة
+Tabs Navigation
+🧾 البيع
+📊 السجل
+(Only two tabs)
+SALE SECTION
+Contains:
+Button: ➕ إضافة منتج يدوي (id="btn-open-product")
+Cart container (id="cart-container")
+Total (id="cart-total")
+Warranty Select (id="warranty-select")
+Warranty options EXACTLY:
+0 = بدون ضمان
+7 = أسبوع
+30 = شهر
+90 = 3 أشهر
+180 = 6 أشهر
+365 = سنة
+730 = سنتين
+1825 = 5 سنوات
+Checkout Button:
+id="btn-checkout"
+SUCCESS MODAL
+id="modal-success"
+Must contain:
+Success message
+Large WhatsApp Button <a id="whatsapp-link">
+Close Button id="btn-close-success"
+Hidden by default.
+PRODUCT MODAL (MANUAL ADD)
+id="modal-product"
+Fields:
+product-name
+product-price
+product-phone
+Save button:
+id="btn-save-product"
+Load scripts at bottom:
+<script type="module" src="./js/pos.js?v=1"></script>
+<script type="module" src="./js/history.js?v=1"></script>
+🗂 2️⃣ storage.js
+LocalStorage Keys:
+BP_SALES
+Functions:
+getSales()
+saveSale(sale)
+Ensure:
+Return [] if empty
+Newest first
+No crash if JSON invalid
+🛒 3️⃣ pos.js
+Responsibilities:
+Open/close modals
+Add manual product to cart
+Increase/decrease qty
+Remove item
+Calculate total
+Calculate warranty:
+function calculateWarranty(days)
+If 0 → "بدون ضمان"
+Sale object must contain:
+{
+  id,
+  phone,
+  items: [],
+  total,
+  date,
+  warrantyEndDate
+}
+Checkout Flow:
+Validate cart not empty
+Validate phone number not empty
+Save sale
+Generate WhatsApp link
+Set href of #whatsapp-link
+Show modal
+Immediately:
+window.location.href = link;
+NO inline message building.
+Must import:
+import { generateInvoiceMessage } from "./whatsapp.js";
+📊 4️⃣ history.js
+Render sales inside:
+id="history-container"
+Each sale card must contain:
+Items list
+Total
+Purchase Date
+Warranty Date
+3 Large <a> buttons:
+1️⃣ 🧾 إرسال الفاتورة
+2️⃣ ⭐ طلب تقييم
+3️⃣ ⏳ تذكير الضمان
+Must import:
+import {
+ generateInvoiceMessage,
+ generateReviewMessage,
+ generateWarrantyMessage
+} from "./whatsapp.js";
+Buttons MUST use href only.
+💬 5️⃣ whatsapp.js (STRICT PREMIUM DESIGN)
+Must contain ONLY 3 functions.
+Invoice format EXACTLY:
+🧾 *فاتورة Bear Phone 🐻*
+
+شكراً لثقتكم بمتجرنا 💛
+
+━━━━━━━━━━━━━━
+📦 *المشتريات:*
+• item - price ريال
+━━━━━━━━━━━━━━
+
+💰 *الإجمالي:* total ريال
+📅 *تاريخ الشراء:* date
+
+🔐 *تاريخ انتهاء الضمان:*
+warranty or بدون ضمان
+
+يسعدنا خدمتك دائماً ✨
+MUST:
+Preserve line breaks
+Use encodeURIComponent
+Return wa.me link
+🚫 FORBIDDEN
+No barcode scanner
+No camera
+No window.open
+No inline message template
+No dynamic layout rendering
+No English text
+No console errors
+No undefined
+No white screen
+✅ FINAL QA CHECKLIST
+Before finishing, ensure:
+Mobile responsive
+RTL perfect
+Emojis appear in WhatsApp preview
+Warranty displays correct Hijri/Gregorian format
+No duplicate functions
+No legacy message code
+No cache problems
+Generate COMPLETE working code for all files.
+No summaries.
+No explanations.
+Full production build.
